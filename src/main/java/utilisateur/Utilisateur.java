@@ -3,8 +3,8 @@ package utilisateur;
 import actions.Commentaire;
 import actions.Publication;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class Utilisateur {
@@ -12,7 +12,7 @@ public class Utilisateur {
     int derniereIdentifiant = identifiant++;
     String nom;
     String email;
-    String date_de_creation;
+    LocalDateTime date_de_creation;
     List<Publication> mesPublications = new ArrayList<>();
     List<Commentaire> mesCommentaires = new ArrayList<>();
 
@@ -20,7 +20,7 @@ public class Utilisateur {
         this.identifiant = derniereIdentifiant;
         this.nom = nom;
         this.email = email;
-        this.date_de_creation = "Today";
+        this.date_de_creation = LocalDateTime.now();
     }
 
     public List<Publication> getMesPublications() {
